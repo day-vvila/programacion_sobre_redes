@@ -1,0 +1,22 @@
+Aclaraciones importantes:
+
+-Estética de la consola: La consola debe estar ordenada. Utilicen los colores estáticos proporcionados, saltos de línea (\n) y tabulaciones (\t) para diferenciar los mensajes del sistema, los suyos y los del servidor.-Mensajes en texto plano: El primer mensaje de bienvenida que emite el Servidor al conectarse nunca estará encriptado. Ténganlo en cuenta a la hora de procesar la primera lectura del socket. NO intenten encriptar ni desencriptar nada a menos que la comunicación lo requiera.
+
+-Lectura y Escritura de datos: Como toda la comunicación (incluso la cifrada) viajará en formato String, se recomienda encarecidamente el uso de BufferedReader (para leer) y PrintWriter (para escribir) en los Sockets. No utilicen DataInputStream ni DataOutputStream, revisar el GITHUB de la materia la Class Cifrado del TPC_chat
+
+Configuración de Cifrado:
+Algoritmo: AES/CBC/PKCS5Padding
+Encoding: UTF-8
+Formato de salida: Base64
+Vector de Inicialización (IV): Array de 16 bytes. El IV lo debe generar aleatoriamente quien envía el mensaje.
+-Estructura del mensaje cifrado: Cuando envíen o reciban un mensaje cifrado, el IV y el texto deben viajar juntos en una sola línea de texto (String), ambos codificados en Base64, y separados por el carácter de dos puntos (:).Ejemplo de formato esperado: IV_en_Base64:Mensaje_en_Base64
+
+-Manejo de excepciones: Su cliente debe estar preparado para capturar errores de criptografía de forma silenciosa. Si intentan desencriptar un texto que venía en plano y el proceso falla (por ejemplo, porque no encuentra el separador :), el programa no debe detenerse ni imprimir letras rojas de error en consola; simplemente debe mostrar el texto original.
+
+// Colores disponibles para usar en consola:
+static final String RESET = "\u001B[0m";
+static final String VERDE = "\u001B[32m";
+static final String CIAN = "\u001B[36m";
+static final String MORADO = "\u001B[35m";
+static final String ROJO = "\u001B[31m";
+static final String AMARILLO = "\u001B[33m";
